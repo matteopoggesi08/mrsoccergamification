@@ -92,7 +92,7 @@ export default function Reports() {
             .from('player_session_loads')
             .select('*,sessions!inner(season_id,session_date,session_type)')
             .eq('sessions.season_id', seasonId),
-          fetchAllAttendanceRecords(seasonId),
+          fetchAllAttendanceRecords(seasonId!),
           supabase
             .from('matches')
             .select('*,sessions!inner(season_id,session_date)')
